@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- PODMIEŃ: Tytuł strony i opis SEO dla Google -->
+    <title>Stolarnia na Wymiar — Meble Kuchenne, Zabudowy, Schody | Pakiet Plus</title>
+    <meta name="description" content="Profesjonalna stolarnia: meble kuchenne na wymiar, szafy wnękowe, schody i drzwi drewniane. Darmowy pomiar i wycena.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Czcionka Inter z Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        wood: {
+                            DEFAULT: '#8B5E34',
+                            dark: '#6E4927',
+                            light: '#A87647',
+                            soft: '#F3ECE4',
+                        },
+                        graphite: '#1E1C1A',
+                        cream: '#FAF7F2',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-graphite font-sans antialiased selection:bg-wood selection:text-white pb-20 md:pb-0">
+
+    <!-- ================= 1. STICKY NAVIGATION BAR ================= -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-stone-200/90 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18">
+                <!-- Logo / Nazwa firmy -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-wood text-white flex items-center justify-center shadow-sm group-hover:bg-wood-dark transition-colors">
+                        <!-- Ikona SVG stolarni -->
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <!-- PODMIEŃ: Nazwa firmy w pasku nawigacji -->
+                        <span class="block font-bold text-base sm:text-lg tracking-tight text-graphite">Stolarnia <span class="text-wood">na Wymiar</span></span>
+                        <span class="hidden sm:block text-[10px] uppercase tracking-widest text-stone-500 font-semibold">Rzemiosło &amp; Meble</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-700">
+                    <a href="#o-nas" class="hover:text-wood transition-colors">O nas</a>
+                    <a href="#oferta" class="hover:text-wood transition-colors">Oferta</a>
+                    <a href="#realizacje" class="hover:text-wood transition-colors">Realizacje</a>
+                    <a href="#jak-pracujemy" class="hover:text-wood transition-colors">Proces</a>
+                    <a href="#opinie" class="hover:text-wood transition-colors">Opinie</a>
+                    <a href="#faq" class="hover:text-wood transition-colors">FAQ</a>
+                    <a href="#kontakt" class="px-5 py-2.5 rounded-xl bg-graphite text-cream hover:bg-wood transition-colors font-semibold shadow-sm">
+                        Darmowa wycena
+                    </a>
+                </nav>
+
+                <!-- Przycisk Hamburger (Mobile) -->
+                <button id="menu-toggle" aria-label="Otwórz menu" class="lg:hidden p-2.5 rounded-xl text-graphite hover:bg-stone-200/70 transition-colors cursor-pointer">
+                    <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Rozwijane menu mobilne -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-stone-200 px-4 pt-2 pb-5 space-y-1 shadow-xl">
+            <a href="#o-nas" class="nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-stone-200/60">O nas</a>
+            <a href="#oferta" class="nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-stone-200/60">Oferta / Usługi</a>
+            <a href="#realizacje" class="nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-stone-200/60">Galeria realizacji</a>
+            <a href="#jak-pracujemy" class="nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-stone-200/60">Jak pracujemy</a>
+            <a href="#opinie" class="nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-stone-200/60">Opinie klientów</a>
+            <a href="#faq" class="nav-link block px-4 py-3 rounded-xl text-base font-medium text-graphite hover:bg-stone-200/60">Pytania i odpowiedzi (FAQ)</a>
+            <a href="#kontakt" class="nav-link block mt-3 px-4 py-3.5 rounded-xl text-center font-semibold bg-wood text-white hover:bg-wood-dark transition-colors shadow-sm">
+                Darmowa wycena
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= 2. HERO SECTION ================= -->
+    <section class="relative overflow-hidden bg-graphite text-cream py-16 sm:py-24 lg:py-32">
+        <!-- PODMIEŃ: Tło zdjęciowe w Hero — możesz wstawić własny URL zdjęcia zamiast gradientu -->
+        <div class="absolute inset-0 bg-gradient-to-br from-graphite via-stone-900 to-wood/40 pointer-events-none"></div>
+        <!-- Subtelny wzór SVG słojów drewna / geometrii -->
+        <svg class="absolute inset-0 w-full h-full opacity-[0.06] pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="wood-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#FAF7F2" stroke-width="0.8"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#wood-grid)" />
+        </svg>
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-wood/25 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <!-- PODMIEŃ: Krótkie hasło / miasto nad tytułem -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wood/25 border border-wood/40 text-amber-200 text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+                    <span>Rzemiosło na wymiar • Miasto i okolice</span>
+                </div>
+
+                <!-- Główny nagłówek H1 -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                    Meble na wymiar z duszą <span class="text-amber-300">prawdziwego rzemiosła</span>
+                </h1>
+
+                <!-- Podtytuł -->
+                <p class="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl text-stone-300 leading-relaxed max-w-2xl">
+                    Projektujemy, wykonujemy i montujemy kuchnie, zabudowy wnęk, schody oraz drzwi z litego drewna. Precyzja co do milimetra i trwałość na pokolenia.
+                </p>
+
+                <!-- Przyciski CTA -->
+                <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3.5 sm:gap-4">
+                    <!-- PODMIEŃ: Numer telefonu w linku tel: -->
+                    <a href="tel:+48600000000" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-wood hover:bg-wood-light text-white font-semibold text-base shadow-lg shadow-wood/30 transition-all active:scale-95 flex items-center justify-center gap-2.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                        Zadzwoń teraz
+                    </a>
+                    <a href="#realizacje" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-cream/10 hover:bg-cream/20 text-cream font-semibold text-base border border-cream/25 transition-all active:scale-95 flex items-center justify-center gap-2.5">
+                        Zobacz realizacje
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. O NAS / DLACZEGO MY ================= -->
+    <section id="o-nas" class="py-16 sm:py-24 bg-white border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-wood font-semibold text-xs sm:text-sm uppercase tracking-wider">O nas</span>
+                    <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-graphite">Stolarnia, w której liczy się każdy detal</h2>
+                    <!-- PODMIEŃ: Opis firmy -->
+                    <p class="mt-4 text-stone-600 text-sm sm:text-base leading-relaxed">
+                        Łączymy tradycyjne stolarstwo z nowoczesnymi okuciami i technologiami obróbki drewna. Nie chodzimy na skróty — dobieramy materiały osobiście, dbamy o idealne spasowanie frontów i zostawiamy po sobie porządek po zakończonym montażu.
+                    </p>
+                </div>
+
+                <!-- 4 kluczowe atuty -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="p-6 rounded-2xl bg-cream border border-stone-200/90">
+                        <div class="w-11 h-11 rounded-xl bg-wood text-white flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-graphite text-lg mb-1">Wieloletnie doświadczenie</h3>
+                        <p class="text-sm text-stone-600">Setki zrealizowanych kuchni, szaf i schodów dla klientów prywatnych oraz firm.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-cream border border-stone-200/90">
+                        <div class="w-11 h-11 rounded-xl bg-graphite text-cream flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-graphite text-lg mb-1">Terminowość</h3>
+                        <p class="text-sm text-stone-600">Konkretny harmonogram zapisany w umowie — zawsze wiesz, kiedy rozpoczniemy montaż.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-cream border border-stone-200/90">
+                        <div class="w-11 h-11 rounded-xl bg-graphite text-cream flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-graphite text-lg mb-1">Gwarancja jakości</h3>
+                        <p class="text-sm text-stone-600">Okucia klasy premium (Blum/Hettich) oraz solidne drewno sezonowane i olejowane.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-cream border border-stone-200/90">
+                        <div class="w-11 h-11 rounded-xl bg-wood text-white flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-graphite text-lg mb-1">Dokładny pomiar</h3>
+                        <p class="text-sm text-stone-600">Laserowy pomiar na miejscu pozwala idealnie dopasować meble nawet do trudnych wnęk i skosów.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. ROZBUDOWANA OFERTA / USŁUGI ================= -->
+    <section id="oferta" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+                <span class="text-wood font-semibold text-xs sm:text-sm uppercase tracking-wider">Oferta</span>
+                <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-graphite">Kompleksowe usługi stolarskie</h2>
+                <p class="mt-3 text-stone-600 text-sm sm:text-base">
+                    Wykonujemy zabudowy indywidualne dopasowane do stylu wnętrza i codziennych potrzeb domowników.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Usługa 1 -->
+                <article class="p-7 rounded-2xl bg-white border border-stone-200/90 shadow-sm hover:border-wood/60 hover:shadow-lg transition-all flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-wood-soft text-wood flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4zM4 12h16M10 12v6M14 6v6"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-graphite mb-2">Meble kuchenne na wymiar</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed flex-1">
+                        Ergonomiczne kuchnie z wyspą, fronty lakierowane, fornirowane i akrylowe, blaty drewniane oraz pełna zabudowa AGD.
+                    </p>
+                </article>
+
+                <!-- Usługa 2 -->
+                <article class="p-7 rounded-2xl bg-white border border-stone-200/90 shadow-sm hover:border-wood/60 hover:shadow-lg transition-all flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-wood-soft text-wood flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3h14a1 1 0 011 1v16a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1zm7 0v18M8 10h1M15 10h1"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-graphite mb-2">Szafy i zabudowy wnęk</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed flex-1">
+                        Szafy przesuwne i otwierane pod sam sufit, garderoby, zabudowy pod skosami oraz meble do przedpokoju.
+                    </p>
+                </article>
+
+                <!-- Usługa 3 -->
+                <article class="p-7 rounded-2xl bg-white border border-stone-200/90 shadow-sm hover:border-wood/60 hover:shadow-lg transition-all flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-wood-soft text-wood flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h4v-4h4v-4h4V8h4V4h2"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-graphite mb-2">Schody i drzwi drewniane</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed flex-1">
+                        Schody samonośne i na beton z dębu lub jesionu, balustrady oraz drzwi wewnętrzne z ościeżnicami na wymiar.
+                    </p>
+                </article>
+
+                <!-- Usługa 4 -->
+                <article class="p-7 rounded-2xl bg-white border border-stone-200/90 shadow-sm hover:border-wood/60 hover:shadow-lg transition-all flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-wood-soft text-wood flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16v6a2 2 0 01-2 2H6a2 2 0 01-2-2v-6zm4-4h8v4H8V6z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-graphite mb-2">Meble łazienkowe i biurowe</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed flex-1">
+                        Szafki pod umywalkę odporne na wilgoć, biurka, stoły konferencyjne, regały oraz zabudowy gabinetów.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. INTERAKTYWNA GALERIA REALIZACJI ================= -->
+    <section id="realizacje" class="py-16 sm:py-24 bg-white border-y border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-wood font-semibold text-xs sm:text-sm uppercase tracking-wider">Portfolio</span>
+                    <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-graphite">Wybrane realizacje</h2>
+                    <p class="mt-2 text-sm sm:text-base text-stone-600">Kliknij wybrane zdjęcie, aby powiększyć i zobaczyć opis projektu.</p>
+                </div>
+
+                <!-- Przyciski filtrowania kategorii -->
+                <div id="filter-buttons" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-graphite text-cream transition-colors cursor-pointer">
+                        Wszystkie
+                    </button>
+                    <button data-filter="kuchnie" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-graphite border border-stone-200 hover:border-wood transition-colors cursor-pointer">
+                        Kuchnie
+                    </button>
+                    <button data-filter="zabudowy" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-graphite border border-stone-200 hover:border-wood transition-colors cursor-pointer">
+                        Zabudowy
+                    </button>
+                    <button data-filter="schody" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-graphite border border-stone-200 hover:border-wood transition-colors cursor-pointer">
+                        Schody/Drzwi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Siatka zdjęć (PODMIEŃ linki src oraz opisy data-title / data-desc) -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Zdjęcie 1: Kuchnia -->
+                <div class="gallery-item group cursor-pointer bg-cream rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all"
+                     data-category="kuchnie"
+                     data-src="https://placehold.co/1000x750/8B5E34/FAF7F2?text=Kuchnia+Debowa+z+Wyspa"
+                     data-title="Kuchnia dębowa z wyspą"
+                     data-desc="Fronty fornirowane naturalnym dębem, blat kwarcowy, systemy cichego domyku oraz podświetlenie LED pod szafkami.">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-stone-200">
+                        <img src="https://placehold.co/600x450/8B5E34/FAF7F2?text=Kuchnia+Debowa+z+Wyspa"
+                             onerror="this.src='https://placehold.co/600x450/1E1C1A/FAF7F2?text=Kuchnia'"
+                             alt="Kuchnia dębowa z wyspą"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-graphite/80 backdrop-blur text-cream text-xs font-medium">Kuchnie</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-graphite">Kuchnia dębowa z wyspą</h3>
+                        <p class="text-xs text-stone-500 mt-1">Kliknij, aby powiększyć</p>
+                    </div>
+                </div>
+
+                <!-- Zdjęcie 2: Zabudowa -->
+                <div class="gallery-item group cursor-pointer bg-cream rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all"
+                     data-category="zabudowy"
+                     data-src="https://placehold.co/1000x750/6E4927/FAF7F2?text=Szafa+Wnekowa+Pod+Sufit"
+                     data-title="Szafa wnękowa pod sufit"
+                     data-desc="Zabudowa przedpokoju z drzwiami przesuwnymi i panelem tapicerowanym. Maksymalne wykorzystanie wnęki.">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-stone-200">
+                        <img src="https://placehold.co/600x450/6E4927/FAF7F2?text=Szafa+Wnekowa+Pod+Sufit"
+                             onerror="this.src='https://placehold.co/600x450/1E1C1A/FAF7F2?text=Zabudowa'"
+                             alt="Szafa wnękowa pod sufit"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-graphite/80 backdrop-blur text-cream text-xs font-medium">Zabudowy</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-graphite">Szafa wnękowa pod sufit</h3>
+                        <p class="text-xs text-stone-500 mt-1">Kliknij, aby powiększyć</p>
+                    </div>
+                </div>
+
+                <!-- Zdjęcie 3: Schody -->
+                <div class="gallery-item group cursor-pointer bg-cream rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all"
+                     data-category="schody"
+                     data-src="https://placehold.co/1000x750/1E1C1A/FAF7F2?text=Schody+Samonosne+Debowe"
+                     data-title="Schody samonośne dębowe"
+                     data-desc="Stopnie z litego drewna dębowego o grubości 4 cm zabezpieczone twardym olejem, połączone z czarną stalową balustradą.">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-stone-200">
+                        <img src="https://placehold.co/600x450/1E1C1A/FAF7F2?text=Schody+Samonosne+Debowe"
+                             onerror="this.src='https://placehold.co/600x450/8B5E34/FAF7F2?text=Schody'"
+                             alt="Schody samonośne dębowe"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-wood text-white text-xs font-medium">Schody/Drzwi</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-graphite">Schody samonośne dębowe</h3>
+                        <p class="text-xs text-stone-500 mt-1">Kliknij, aby powiększyć</p>
+                    </div>
+                </div>
+
+                <!-- Zdjęcie 4: Kuchnia -->
+                <div class="gallery-item group cursor-pointer bg-cream rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all"
+                     data-category="kuchnie"
+                     data-src="https://placehold.co/1000x750/A87647/FAF7F2?text=Kuchnia+Nowoczesna+Mat"
+                     data-title="Nowoczesna kuchnia matowa"
+                     data-desc="Połączenie kaszmirowego matu z ciepłym dekorem drewnianym i ukrytą szafą na sprzęty śniadaniowe.">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-stone-200">
+                        <img src="https://placehold.co/600x450/A87647/FAF7F2?text=Kuchnia+Nowoczesna+Mat"
+                             onerror="this.src='https://placehold.co/600x450/1E1C1A/FAF7F2?text=Kuchnia'"
+                             alt="Nowoczesna kuchnia matowa"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-graphite/80 backdrop-blur text-cream text-xs font-medium">Kuchnie</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-graphite">Nowoczesna kuchnia matowa</h3>
+                        <p class="text-xs text-stone-500 mt-1">Kliknij, aby powiększyć</p>
+                    </div>
+                </div>
+
+                <!-- Zdjęcie 5: Zabudowa -->
+                <div class="gallery-item group cursor-pointer bg-cream rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all"
+                     data-category="zabudowy"
+                     data-src="https://placehold.co/1000x750/574C41/FAF7F2?text=Garderoba+na+Poddaszu"
+                     data-title="Garderoba na poddaszu"
+                     data-desc="Funkcjonalna zabudowa pod skosami z wysuwanymi szufladami na biżuterię i drążkami na ubrania.">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-stone-200">
+                        <img src="https://placehold.co/600x450/574C41/FAF7F2?text=Garderoba+na+Poddaszu"
+                             onerror="this.src='https://placehold.co/600x450/1E1C1A/FAF7F2?text=Garderoba'"
+                             alt="Garderoba na poddaszu"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-graphite/80 backdrop-blur text-cream text-xs font-medium">Zabudowy</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-graphite">Garderoba na poddaszu</h3>
+                        <p class="text-xs text-stone-500 mt-1">Kliknij, aby powiększyć</p>
+                    </div>
+                </div>
+
+                <!-- Zdjęcie 6: Drzwi -->
+                <div class="gallery-item group cursor-pointer bg-cream rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all"
+                     data-category="schody"
+                     data-src="https://placehold.co/1000x750/3D3126/FAF7F2?text=Drzwi+Wewnetrzne+z+Litego+Drewna"
+                     data-title="Drzwi wewnętrzne z litego drewna"
+                     data-desc="Komplet drzwi dębowych z ukrytymi zawiasami i magnetycznym zamkiem, wykonanych na indywidualną wysokość otworów.">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-stone-200">
+                        <img src="https://placehold.co/600x450/3D3126/FAF7F2?text=Drzwi+Wewnetrzne+z+Litego+Drewna"
+                             onerror="this.src='https://placehold.co/600x450/8B5E34/FAF7F2?text=Drzwi'"
+                             alt="Drzwi wewnętrzne z litego drewna"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-wood text-white text-xs font-medium">Schody/Drzwi</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-graphite">Drzwi wewnętrzne dębowe</h3>
+                        <p class="text-xs text-stone-500 mt-1">Kliknij, aby powiększyć</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. JAK PRACUJEMY (4 ETAPY) ================= -->
+    <section id="jak-pracujemy" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+                <span class="text-wood font-semibold text-xs sm:text-sm uppercase tracking-wider">Proces</span>
+                <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-graphite">Jak pracujemy?</h2>
+                <p class="mt-3 text-stone-600 text-sm sm:text-base">Przejrzysty proces w 4 krokach — od pierwszego telefonu po gotowe wnętrze.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Etap 1 -->
+                <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-graphite text-cream font-bold flex items-center justify-center mb-4">1</div>
+                    <h3 class="text-lg font-bold text-graphite mb-2">Pomiar i konsultacja</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">Przyjeżdżamy na miejsce, wykonujemy dokładny pomiar laserowy i omawiamy Twoje potrzeby.</p>
+                </div>
+                <!-- Etap 2 -->
+                <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-wood text-white font-bold flex items-center justify-center mb-4">2</div>
+                    <h3 class="text-lg font-bold text-graphite mb-2">Projekt i wycena</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">Dobieramy materiały i okucia, przygotowujemy wizualizację oraz szczegółową, przejrzystą wycenę.</p>
+                </div>
+                <!-- Etap 3 -->
+                <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-graphite text-cream font-bold flex items-center justify-center mb-4">3</div>
+                    <h3 class="text-lg font-bold text-graphite mb-2">Produkcja w stolarni</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">Wykrawamy, oklejamy, szlifujemy i zabezpieczamy każdy element w naszym warsztacie.</p>
+                </div>
+                <!-- Etap 4 -->
+                <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-wood text-white font-bold flex items-center justify-center mb-4">4</div>
+                    <h3 class="text-lg font-bold text-graphite mb-2">Montaż i gwarancja</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">Fachowo montujemy całość u Ciebie, regulujemy fronty i przekazujemy pisemną gwarancję.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 7. OPINIE KLIENTÓW ================= -->
+    <section id="opinie" class="py-16 sm:py-24 bg-graphite text-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-300 font-semibold text-xs sm:text-sm uppercase tracking-wider">Opinie klientów</span>
+                <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight">Co mówią osoby, które nam zaufały</h2>
+            </div>
+
+            <!-- PODMIEŃ: Opinie klientów z Google / Facebooka -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="p-7 rounded-2xl bg-stone-900 border border-stone-800 flex flex-col">
+                    <div class="flex gap-1 text-amber-400 mb-4" aria-label="Ocena 5 na 5 gwiazdek">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-sm text-stone-300 leading-relaxed flex-1">
+                        „Kuchnia wyszła obłędnie! Świetne doradztwo przy wyborze blatu i układu szuflad. Montaż przebiegł sprawnie, punktualnie i bardzo czysto.”
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-stone-800 font-semibold text-sm text-cream">Anna K. — Kuchnia na wymiar</div>
+                </article>
+
+                <article class="p-7 rounded-2xl bg-stone-900 border border-stone-800 flex flex-col">
+                    <div class="flex gap-1 text-amber-400 mb-4" aria-label="Ocena 5 na 5 gwiazdek">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-sm text-stone-300 leading-relaxed flex-1">
+                        „Zamawialiśmy dębowe schody i zabudowę pod nimi. Jakość wykonania na najwyższym poziomie, zero skrzypienia i idealne spasowanie.”
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-stone-800 font-semibold text-sm text-cream">Marek T. — Schody i zabudowa</div>
+                </article>
+
+                <article class="p-7 rounded-2xl bg-stone-900 border border-stone-800 flex flex-col">
+                    <div class="flex gap-1 text-amber-400 mb-4" aria-label="Ocena 5 na 5 gwiazdek">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-sm text-stone-300 leading-relaxed flex-1">
+                        „Bardzo dobry kontakt na każdym etapie. Szafa w trudnej wnęce ze skosem wygląda jak z katalogu. Z czystym sumieniem polecam!”
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-stone-800 font-semibold text-sm text-cream">Katarzyna P. — Szafa wnękowa</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 8. INTERAKTYWNE FAQ ================= -->
+    <section id="faq" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-12">
+                <span class="text-wood font-semibold text-xs sm:text-sm uppercase tracking-wider">FAQ</span>
+                <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-graphite">Najczęstsze pytania</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-accordion">
+                <!-- Pytanie 1 -->
+                <div class="faq-item bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left font-bold text-graphite flex items-center justify-between gap-4 cursor-pointer">
+                        <span>Ile trwa realizacja kuchni lub mebli na wymiar?</span>
+                        <span class="faq-icon text-wood text-xl leading-none transition-transform">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-stone-600 leading-relaxed">
+                        Średni czas realizacji wynosi od 4 do 8 tygodni od momentu akceptacji projektu i podpisania umowy (zależnie od rodzaju materiałów, np. frontów lakierowanych lub litego drewna).
+                    </div>
+                </div>
+
+                <!-- Pytanie 2 -->
+                <div class="faq-item bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left font-bold text-graphite flex items-center justify-between gap-4 cursor-pointer">
+                        <span>Czy dojazd na pomiar i wycena są darmowe?</span>
+                        <span class="faq-icon text-wood text-xl leading-none transition-transform">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-stone-600 leading-relaxed">
+                        Tak, na terenie miasta i okolic (do 30–50 km) dojazd na wstępny pomiar, konsultację oraz przygotowanie wyceny są całkowicie bezpłatne i niezobowiązujące.
+                    </div>
+                </div>
+
+                <!-- Pytanie 3 -->
+                <div class="faq-item bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left font-bold text-graphite flex items-center justify-between gap-4 cursor-pointer">
+                        <span>Z jakich materiałów i okuć korzystacie?</span>
+                        <span class="faq-icon text-wood text-xl leading-none transition-transform">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-stone-600 leading-relaxed">
+                        Pracujemy na starannie dobranym litym drewnie (dąb, jesion, buk), naturalnych fornirach oraz płytach czołowych producentów. Stosujemy wyłącznie sprawdzone okucia z cichym domykiem (m.in. Blum, Hettich).
+                    </div>
+                </div>
+
+                <!-- Pytanie 4 -->
+                <div class="faq-item bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left font-bold text-graphite flex items-center justify-between gap-4 cursor-pointer">
+                        <span>Czy udzielacie gwarancji na wykonane meble i montaż?</span>
+                        <span class="faq-icon text-wood text-xl leading-none transition-transform">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-stone-600 leading-relaxed">
+                        Oczywiście. Na wszystkie wykonane zabudowy i nasz montaż udzielamy pisemnej gwarancji oraz zapewniamy wsparcie serwisowe po latach użytkowania (np. regulację zawiasów).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 9. KONTAKT, FORMULARZ I MAPA ================= -->
+    <section id="kontakt" class="py-16 sm:py-24 bg-white border-t border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+                <!-- Lewa kolumna: Dane kontaktowe + Mapa -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="text-wood font-semibold text-xs sm:text-sm uppercase tracking-wider">Kontakt</span>
+                        <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-graphite">Darmowa wycena i pomiar</h2>
+                        <p class="mt-3 text-sm sm:text-base text-stone-600">
+                            Zadzwoń, napisz lub zostaw wiadomość w formularzu. Chętnie doradzimy najlepsze rozwiązanie dla Twojego wnętrza.
+                        </p>
+
+                        <!-- PODMIEŃ: Dane kontaktowe firmy -->
+                        <div class="mt-6 space-y-3">
+                            <a href="tel:+48600000000" class="flex items-center gap-3.5 p-3.5 rounded-xl bg-cream border border-stone-200 hover:border-wood transition-all">
+                                <div class="w-10 h-10 rounded-lg bg-wood text-white flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-stone-500">Telefon</div>
+                                    <div class="font-bold text-graphite">+48 600 000 000</div>
+                                </div>
+                            </a>
+
+                            <a href="mailto:kontakt@stolarnia.pl" class="flex items-center gap-3.5 p-3.5 rounded-xl bg-cream border border-stone-200 hover:border-wood transition-all">
+                                <div class="w-10 h-10 rounded-lg bg-graphite text-cream flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-stone-500">E-mail</div>
+                                    <div class="font-bold text-graphite">kontakt@stolarnia.pl</div>
+                                </div>
+                            </a>
+
+                            <div class="grid grid-cols-2 gap-3 text-sm">
+                                <div class="p-3.5 rounded-xl bg-cream border border-stone-200">
+                                    <div class="text-xs text-stone-500">Godziny otwarcia</div>
+                                    <div class="font-semibold text-graphite">Pn–Pt: 08:00–17:00</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-cream border border-stone-200">
+                                    <div class="text-xs text-stone-500">Lokalizacja</div>
+                                    <div class="font-semibold text-graphite">Miasto i okolice</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PODMIEŃ: Miejsce na osadzenie mapy Google (iframe) -->
+                    <div class="rounded-2xl overflow-hidden border border-stone-200 bg-cream h-48 flex flex-col items-center justify-center text-center p-4">
+                        <svg class="w-8 h-8 text-wood mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <div class="font-bold text-graphite text-sm">Miejsce na Mapę Google</div>
+                        <div class="text-xs text-stone-500 mt-1">Wklej kod iframe z wizytówki Google Maps</div>
+                    </div>
+                </div>
+
+                <!-- Prawa kolumna: Elegancki formularz wyceny -->
+                <div class="lg:col-span-7 bg-cream p-6 sm:p-9 rounded-2xl border border-stone-200 shadow-sm">
+                    <h3 class="text-xl font-bold text-graphite mb-5">Formularz zapytania o wycenę</h3>
+                    <form id="quote-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="q-name" class="block text-sm font-medium text-graphite mb-1">Imię i nazwisko</label>
+                                <input id="q-name" type="text" required placeholder="Jan Kowalski"
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-wood">
+                            </div>
+                            <div>
+                                <label for="q-phone" class="block text-sm font-medium text-graphite mb-1">Numer telefonu</label>
+                                <input id="q-phone" type="tel" required placeholder="600 000 000"
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-wood">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="q-email" class="block text-sm font-medium text-graphite mb-1">E-mail (opcjonalnie)</label>
+                                <input id="q-email" type="email" placeholder="jan@przyklad.pl"
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-wood">
+                            </div>
+                            <div>
+                                <label for="q-service" class="block text-sm font-medium text-graphite mb-1">Wybierz usługę</label>
+                                <select id="q-service" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-wood">
+                                    <option>Meble kuchenne na wymiar</option>
+                                    <option>Szafa wnękowa / garderoba</option>
+                                    <option>Schody lub drzwi drewniane</option>
+                                    <option>Meble łazienkowe / biurowe</option>
+                                    <option>Inne zlecenie stolarskie</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="q-message" class="block text-sm font-medium text-graphite mb-1">Krótki opis i miejscowość</label>
+                            <textarea id="q-message" rows="4" required placeholder="Opisz krótko, czego potrzebujesz (przybliżone wymiary, preferowany materiał, planowany termin)..."
+                                      class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-wood resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-graphite hover:bg-wood text-cream font-semibold text-base transition-colors cursor-pointer shadow-sm">
+                            Wyślij zapytanie o darmową wycenę
+                        </button>
+                    </form>
+
+                    <!-- Komunikat potwierdzający w JS -->
+                    <div id="quote-confirmation" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-start gap-3">
+                        <svg class="w-5 h-5 text-emerald-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <div>
+                            <p class="font-bold">Dziękujemy! Twoje zapytanie zostało wysłane.</p>
+                            <p class="mt-0.5 text-emerald-800">Oddzwonimy w ciągu 24 godzin, aby ustalić dogodny termin pomiaru.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 10. STOPKA ================= -->
+    <footer class="bg-graphite text-stone-400 py-10 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2 text-cream font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-wood"></span>
+                <!-- PODMIEŃ: Nazwa firmy w stopce -->
+                <span>Stolarnia na Wymiar</span>
+            </div>
+            <!-- PODMIEŃ: Rok i nazwa firmy -->
+            <p class="text-stone-500 text-center text-xs sm:text-sm">© 2026 Stolarnia na Wymiar. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <!-- ================= PŁYWAJĄCY PRZYCISK KONTAKTU (MOBILE) ================= -->
+    <div class="fixed bottom-4 left-4 right-4 z-40 md:hidden flex gap-2.5">
+        <!-- PODMIEŃ: Numer telefonu w linkach tel: i WhatsApp -->
+        <a href="tel:+48600000000" class="flex-1 py-3.5 px-4 rounded-xl bg-graphite text-cream font-semibold text-sm shadow-xl flex items-center justify-center gap-2 border border-stone-700">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            Zadzwoń
+        </a>
+        <a href="https://wa.me/48600000000" target="_blank" rel="noopener" class="flex-1 py-3.5 px-4 rounded-xl bg-wood text-white font-semibold text-sm shadow-xl flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.4 1.3-1.93 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+            WhatsApp
+        </a>
+    </div>
+
+    <!-- ================= LIGHTBOX MODAL (POWIĘKSZANIE ZDJĘĆ) ================= -->
+    <div id="lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-graphite/90 backdrop-blur-sm">
+        <div class="relative max-w-3xl w-full bg-cream rounded-2xl overflow-hidden shadow-2xl border border-stone-700">
+            <button id="lightbox-close" aria-label="Zamknij podgląd" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-graphite/80 text-cream hover:bg-wood flex items-center justify-center cursor-pointer transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[65vh] object-contain bg-stone-900">
+            <div class="p-5 sm:p-6">
+                <h3 id="lightbox-title" class="text-lg sm:text-xl font-bold text-graphite"></h3>
+                <p id="lightbox-desc" class="mt-1.5 text-sm text-stone-600 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // 1. Menu mobilne (hamburger)
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden', !isHidden);
+            iconClose.classList.toggle('hidden', isHidden);
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        navLinks.forEach(link => link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+        }));
+
+        // 2. Filtrowanie galerii realizacji
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-graphite', 'text-cream');
+                    b.classList.add('bg-cream', 'text-graphite', 'border', 'border-stone-200');
+                });
+                btn.classList.add('bg-graphite', 'text-cream');
+                btn.classList.remove('bg-cream', 'text-graphite', 'border', 'border-stone-200');
+
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 3. Lightbox (powiększanie zdjęcia po kliknięciu)
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                lightboxImg.src = item.dataset.src;
+                lightboxImg.alt = item.dataset.title;
+                lightboxTitle.textContent = item.dataset.title;
+                lightboxDesc.textContent = item.dataset.desc;
+                lightbox.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+        });
+
+        // 4. Akordeon FAQ
+        const faqTriggers = document.querySelectorAll('.faq-trigger');
+        faqTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const content = trigger.nextElementSibling;
+                const icon = trigger.querySelector('.faq-icon');
+                const isOpen = !content.classList.contains('hidden');
+
+                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    icon.textContent = '−';
+                }
+            });
+        });
+
+        // 5. Potwierdzenie wysłania formularza wyceny
+        const quoteForm = document.getElementById('quote-form');
+        const quoteConfirmation = document.getElementById('quote-confirmation');
+
+        quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            quoteForm.reset();
+            quoteConfirmation.classList.remove('hidden');
+            quoteConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    </script>
+</body>
+</html>
